@@ -24,6 +24,30 @@
           "value": "常数加性界刻画了顶点数增长时，最小可能的度数跨度与已知线性主项之间的偏差。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero window parameter counts equal-degree vertices. The degree-three formula changes from the middle branch to the last branch at window parameter nine. The bound includes every small feasible order.",
+        "correspondence": {
+          "conclusion": "For each admissible pair a single nonnegative constant bounds the absolute difference between the attained minimum spread and the Table Four linear term at every feasible order.",
+          "correspondence": "The labelled simple graphs preserve the finite graph family, each optimum is attained and compared in the correct direction, and the coefficient and absolute bound use rational arithmetic.",
+          "definitions": "The introduction defines maximal planar graphs, the inclusive degree-window maximum and the minimum over maximal planar graphs of a given order and exact minimum degree.",
+          "hypotheses": "The minimum degree is three, four or five and the window parameter is a nonnegative integer. An order is eligible when the family at that order and exact minimum degree is inhabited.",
+          "reviewer": "site-review-avWxYKWduSTobviNnhtJu-C2M9T96wlamlVMXF7Gi70",
+          "scope": "The target states the proposed full answer to the first question of Problem 51. The second question asks for eventual periodicity and has its own source coordinate.",
+          "source_statement": "Section Five, Problem 51 first asks which parameter pairs have bounded error and explicitly suggests that every pair has a constant error bound."
+        },
+        "dependencies": "The correspondence uses the straight-line drawing theorem for finite simple planar graphs, finiteness of labelled graphs and natural ceilings for nonnegative bounds. The coefficient is verified against Table Four.",
+        "domains": "The order, minimum degree, window endpoints, window parameter, spread and bound are natural numbers. The coefficient and signed error are rational, with natural order and spread cast before arithmetic.",
+        "evidence": {
+          "audit_sha256": "853d27af3fa76681a85ff25071e8183064d115ec056347d1859969d357df714a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30f7bb63e3c3cbe7864c09d7f8523e2fbac61796bfbc3a523b40b2f715c63f2f"
+        },
+        "nonvacuity": "The tetrahedron, octahedron and icosahedron witness feasibility for degrees three, four and five, respectively. A finite nonempty set of candidate counts has a maximum and a feasible graph family attains its minimum.",
+        "preparer": "site-publication-b7f325f269c05398f4c3b2b645ba3080a0e0b764",
+        "reviewer": "site-review-avWxYKWduSTobviNnhtJu-C2M9T96wlamlVMXF7Gi70",
+        "source_sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb",
+        "target_digest": "443f4afbfd18d0282417f45bb1332454de0a0b21cc0acabdf1aec9247d47784b"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "b7f325f269c05398f4c3b2b645ba3080a0e0b764",
         "sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "443f4afbfd18d0282417f45bb1332454de0a0b21cc0acabdf1aec9247d47784b"
     }
   }
