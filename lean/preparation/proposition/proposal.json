@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. A graph is maximal planar if it is planar and adding any missing edge destroys planarity.",
+      "id": "maximal-planarity",
+      "lean_fragment": "def IsPlanarDrawingAdmissible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ position : Fin n → ℝ × ℝ,\n    Function.Injective position ∧\n      (∀ u v w, G.Adj u v →\n        position w ∉ openSegment ℝ (position u) (position v)) ∧\n      (∀ u v x y, G.Adj u v → G.Adj x y →\n        ¬ (u = x ∧ v = y) → ¬ (u = y ∧ v = x) →\n        Disjoint (openSegment ℝ (position u) (position v))\n          (openSegment ℝ (position x) (position y)))\n\ndef IsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  IsPlanarDrawingAdmissible G ∧\n    ∀ H : SimpleGraph (Fin n),\n      G ≤ H → IsPlanarDrawingAdmissible H → H = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{G}_{n,\\delta}$ be the family of maximal planar graphs on $n$ vertices with minimum degree exactly $\\delta$, and put $\\mathcal{N}_\\delta=\\{n\\in\\mathbb{N}:\\mathcal{G}_{n,\\delta}\\ne\\varnothing\\}$.",
+      "id": "feasible-orders",
+      "lean_fragment": "noncomputable def planarVertexDegree {n : ℕ}\n    (G : SimpleGraph (Fin n)) (v : Fin n) : ℕ :=\n  Nat.card {w : Fin n // G.Adj v w}\n\ndef IsPlanarSpreadFeasible {n : ℕ} (G : SimpleGraph (Fin n)) (δ : ℕ) : Prop :=\n  IsMaximalPlanar G ∧\n    (∀ v, δ ≤ planarVertexDegree G v) ∧\n    ∃ v, planarVertexDegree G v = δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G\\in\\mathcal{G}_{n,\\delta}$, its $k$-spread $\\mathrm{sp}(G,k)$ is the largest size of a nonempty vertex set whose degrees in $G$ differ by at most $k$. Equivalently, it is the maximum number of vertices with degrees in $[p,p+k]$ over nonnegative integers $p$.",
+      "id": "degree-window-maximum",
+      "lean_fragment": "noncomputable def planarDegreeWindowCount {n : ℕ}\n    (G : SimpleGraph (Fin n)) (p k : ℕ) : ℕ :=\n  Nat.card {v : Fin n // p ≤ planarVertexDegree G v ∧ planarVertexDegree G v ≤ p + k}\n\ndef IsPlanarDegreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k s : ℕ) : Prop :=\n  (∃ p, planarDegreeWindowCount G p k = s) ∧\n    ∀ p, planarDegreeWindowCount G p k ≤ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\in\\mathcal{N}_\\delta$, $\\mathrm{MP}(n,\\delta,k)=\\min_{G\\in\\mathcal{G}_{n,\\delta}}\\mathrm{sp}(G,k)$.",
+      "id": "minimum-spread",
+      "lean_fragment": "def IsMinimumPlanarDegreeSpread (n δ k m : ℕ) : Prop :=\n  (∃ G : SimpleGraph (Fin n), IsPlanarSpreadFeasible G δ ∧ IsPlanarDegreeSpread G k m) ∧\n    ∀ (G : SimpleGraph (Fin n)) (s : ℕ),\n      IsPlanarSpreadFeasible G δ → IsPlanarDegreeSpread G k s → m ≤ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are those of Table 4.\n\n$$\n\\begin{array}{c|ccc}\nk & c_{3,k} & c_{4,k} & c_{5,k} \\\\ \\hline\n0 & \\frac{1}{7} & \\frac{1}{5} & \\frac{1}{3} \\\\\n1 & \\frac{1}{4} & \\frac{1}{3} & \\frac{1}{2} \\\\\n2 & \\frac{1}{3} & \\frac{4}{9} & \\frac{2}{3} \\\\\n3 & \\frac{5}{12} & \\frac{1}{2} & \\frac{3}{4} \\\\\n4 & \\frac{7}{15} & \\frac{3}{5} & \\frac{4}{5} \\\\\n5\\le k\\le 8 & \\frac{k-2}{k+1} & \\frac{k-1}{k+1} & \\frac{k}{k+1} \\\\\nk\\ge9 & \\frac{k-4}{k-2} & \\frac{k-1}{k+1} & \\frac{k}{k+1}\n\\end{array}\n$$",
+      "id": "table-four-coefficients",
+      "lean_fragment": "def planarDegreeSpreadCoefficient (δ k : ℕ) : ℚ :=\n  match δ with\n  | 3 =>\n    match k with\n    | 0 => 1 / 7\n    | 1 => 1 / 4\n    | 2 => 1 / 3\n    | 3 => 5 / 12\n    | 4 => 7 / 15\n    | _ =>\n      if k ≤ 8 then ((k : ℚ) - 2) / ((k : ℚ) + 1)\n      else ((k : ℚ) - 4) / ((k : ℚ) - 2)\n  | 4 =>\n    match k with\n    | 0 => 1 / 5\n    | 1 => 1 / 3\n    | 2 => 4 / 9\n    | _ => ((k : ℚ) - 1) / ((k : ℚ) + 1)\n  | 5 =>\n    if k = 0 then 1 / 3 else (k : ℚ) / ((k : ℚ) + 1)\n  | _ => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the pairs $(\\delta,k)\\in\\{3,4,5\\}\\times\\mathbb{Z}_{\\ge0}$ for which $\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ is bounded as $n$ ranges over the feasible orders $\\mathcal{N}_\\delta$. The authors suggest that every pair qualifies. The Lean target states this proposed full classification. For every admissible pair there is a constant $C_{\\delta,k}\\ge0$ such that\n\n$$\n\\left|\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n\\right|\\le C_{\\delta,k}\n\\qquad \\text{for all } n\\in\\mathcal{N}_\\delta .\n$$",
+      "id": "fixed-pair-uniform-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (δ k : ℕ), δ = 3 ∨ δ = 4 ∨ δ = 5 →\n    ∃ C : ℕ, ∀ n : ℕ,\n      (∃ G : SimpleGraph (Fin n), IsPlanarSpreadFeasible G δ) →\n      ∃ m : ℕ, IsMinimumPlanarDegreeSpread n δ k m ∧\n        |(m : ℚ) - planarDegreeSpreadCoefficient δ k * (n : ℚ)| ≤ (C : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7f325f269c05398f4c3b2b645ba3080a0e0b764",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the authors’ proposed classification in which every admissible pair has its own additive bound over all orders admitting a maximal planar graph of the specified minimum degree.",
+      "credit": "Yair Caro, Riste Škrekovski and Christina Zarb posed Problem 51. Their Theorem 1 establishes the leading term and square-root error for each fixed pair. Their Proposition 49 gives exact minima in two finite ranges for minimum degree three and window parameter at least eight.",
+      "motivation": "The known leading term leaves a square-root bound on the error. The first question in Problem 51 asks for which fixed pairs of minimum degree and window parameter that error stays within a constant as the graph order varies.",
+      "statement": "Classify the pairs $(\\delta,k)\\in\\{3,4,5\\}\\times\\mathbb{Z}_{\\ge0}$ for which $\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ is bounded as $n$ ranges over the feasible orders $\\mathcal{N}_\\delta$. The authors suggest that every pair qualifies. The Lean target states this proposed full classification. For every admissible pair there is a constant $C_{\\delta,k}\\ge0$ such that\n\n$$\n\\left|\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n\\right|\\le C_{\\delta,k}\n\\qquad \\text{for all } n\\in\\mathcal{N}_\\delta .\n$$",
+      "title": "Caro, Škrekovski and Zarb’s Problem 51 on bounded degree-spread errors in maximal planar graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标陈述原作者提出的完整分类。每个允许的参数对各有一个加性常数界，适用于所有存在指定最小度数的极大平面图的阶。",
+      "credit": "Yair Caro、Riste Škrekovski 和 Christina Zarb 提出第 51 题。定理一给出每个固定参数对的线性主项和平方根误差界。命题四十九给出最小度数为三且窗口参数至少为八时两个有限阶区间上的精确极小值。",
+      "motivation": "已知线性主项的误差随顶点数至多按平方根增长。第 51 题第一问询问固定最小度数和窗口参数后，哪些参数对的误差具有与顶点数无关的常数界。",
+      "statement": "确定哪些参数对 $(\\delta,k)\\in\\{3,4,5\\}\\times\\mathbb{Z}_{\\ge0}$ 满足 $\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ 在可行阶集合 $\\mathcal{N}_\\delta$ 上有界。原作者推测所有参数对都满足。Lean 命题陈述这一完整分类，即对每个参数对，都存在常数 $C_{\\delta,k}\\ge0$，使得\n\n$$\n\\left|\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n\\right|\\le C_{\\delta,k}\n\\qquad (n\\in\\mathcal{N}_\\delta).\n$$",
+      "title": "Caro、Škrekovski 和 Zarb 问题 51 第一问：极大平面图度数跨度的误差有界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034818-8B70-BoundedDegreeSpreadErrorInMaximalPlanarGraphs",
+  "review_scope": {
+    "boundary_cases": "A zero window parameter counts equal-degree vertices. The degree-three formula changes from the middle branch to the last branch at window parameter nine. The bound includes every small feasible order.",
+    "correspondence": {
+      "conclusion": "For each admissible pair a single nonnegative constant bounds the absolute difference between the attained minimum spread and the Table Four linear term at every feasible order.",
+      "correspondence": "The labelled simple graphs preserve the finite graph family, each optimum is attained and compared in the correct direction, and the coefficient and absolute bound use rational arithmetic.",
+      "definitions": "The introduction defines maximal planar graphs, the inclusive degree-window maximum and the minimum over maximal planar graphs of a given order and exact minimum degree.",
+      "hypotheses": "The minimum degree is three, four or five and the window parameter is a nonnegative integer. An order is eligible when the family at that order and exact minimum degree is inhabited.",
+      "reviewer": "site-review-avWxYKWduSTobviNnhtJu-C2M9T96wlamlVMXF7Gi70",
+      "scope": "The target states the proposed full answer to the first question of Problem 51. The second question asks for eventual periodicity and has its own source coordinate.",
+      "source_statement": "Section Five, Problem 51 first asks which parameter pairs have bounded error and explicitly suggests that every pair has a constant error bound."
+    },
+    "dependencies": "The correspondence uses the straight-line drawing theorem for finite simple planar graphs, finiteness of labelled graphs and natural ceilings for nonnegative bounds. The coefficient is verified against Table Four.",
+    "domains": "The order, minimum degree, window endpoints, window parameter, spread and bound are natural numbers. The coefficient and signed error are rational, with natural order and spread cast before arithmetic.",
+    "nonvacuity": "The tetrahedron, octahedron and icosahedron witness feasibility for degrees three, four and five, respectively. A finite nonempty set of candidate counts has a maximum and a feasible graph family attains its minimum.",
+    "preparer": "site-publication-b7f325f269c05398f4c3b2b645ba3080a0e0b764",
+    "reviewer": "site-review-avWxYKWduSTobviNnhtJu-C2M9T96wlamlVMXF7Gi70",
+    "source_sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb",
+    "target_digest": "443f4afbfd18d0282417f45bb1332454de0a0b21cc0acabdf1aec9247d47784b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Riste Škrekovski",
+      "Christina Zarb"
+    ],
+    "locator": "Section Five, Problem 51, first question on boundedness of the error term.",
+    "path": "README.md",
+    "prior_credit": "Caro, Škrekovski and Zarb established the Table 4 leading coefficients and a square-root error for every fixed pair at all sufficiently large orders. Their Proposition 49 gives exact values for minimum degree three and window parameter at least eight in two specified finite order intervals.",
+    "revision": "b7f325f269c05398f4c3b2b645ba3080a0e0b764",
+    "sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb"
+  },
+  "source_digest": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb",
+  "sources": {
+    "README.md": {
+      "sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Planarity via a straight-line drawing, as in Fáry's theorem. -/\ndef IsPlanarDrawingAdmissible {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ position : Fin n → ℝ × ℝ,\n    Function.Injective position ∧\n      (∀ u v w, G.Adj u v →\n        position w ∉ openSegment ℝ (position u) (position v)) ∧\n      (∀ u v x y, G.Adj u v → G.Adj x y →\n        ¬ (u = x ∧ v = y) → ¬ (u = y ∧ v = x) →\n        Disjoint (openSegment ℝ (position u) (position v))\n          (openSegment ℝ (position x) (position y)))\n\ndef IsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  IsPlanarDrawingAdmissible G ∧\n    ∀ H : SimpleGraph (Fin n),\n      G ≤ H → IsPlanarDrawingAdmissible H → H = G\n\nnoncomputable def planarVertexDegree {n : ℕ}\n    (G : SimpleGraph (Fin n)) (v : Fin n) : ℕ :=\n  Nat.card {w : Fin n // G.Adj v w}\n\ndef IsPlanarSpreadFeasible {n : ℕ} (G : SimpleGraph (Fin n)) (δ : ℕ) : Prop :=\n  IsMaximalPlanar G ∧\n    (∀ v, δ ≤ planarVertexDegree G v) ∧\n    ∃ v, planarVertexDegree G v = δ\n\nnoncomputable def planarDegreeWindowCount {n : ℕ}\n    (G : SimpleGraph (Fin n)) (p k : ℕ) : ℕ :=\n  Nat.card {v : Fin n // p ≤ planarVertexDegree G v ∧ planarVertexDegree G v ≤ p + k}\n\ndef IsPlanarDegreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k s : ℕ) : Prop :=\n  (∃ p, planarDegreeWindowCount G p k = s) ∧\n    ∀ p, planarDegreeWindowCount G p k ≤ s\n\ndef IsMinimumPlanarDegreeSpread (n δ k m : ℕ) : Prop :=\n  (∃ G : SimpleGraph (Fin n), IsPlanarSpreadFeasible G δ ∧ IsPlanarDegreeSpread G k m) ∧\n    ∀ (G : SimpleGraph (Fin n)) (s : ℕ),\n      IsPlanarSpreadFeasible G δ → IsPlanarDegreeSpread G k s → m ≤ s\n\n/-- Table 4, restricted in the target to the three admissible minimum degrees. -/\ndef planarDegreeSpreadCoefficient (δ k : ℕ) : ℚ :=\n  match δ with\n  | 3 =>\n    match k with\n    | 0 => 1 / 7\n    | 1 => 1 / 4\n    | 2 => 1 / 3\n    | 3 => 5 / 12\n    | 4 => 7 / 15\n    | _ =>\n      if k ≤ 8 then ((k : ℚ) - 2) / ((k : ℚ) + 1)\n      else ((k : ℚ) - 4) / ((k : ℚ) - 2)\n  | 4 =>\n    match k with\n    | 0 => 1 / 5\n    | 1 => 1 / 3\n    | 2 => 4 / 9\n    | _ => ((k : ℚ) - 1) / ((k : ℚ) + 1)\n  | 5 =>\n    if k = 0 then 1 / 3 else (k : ℚ) / ((k : ℚ) + 1)\n  | _ => 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (δ k : ℕ), δ = 3 ∨ δ = 4 ∨ δ = 5 →\n    ∃ C : ℕ, ∀ n : ℕ,\n      (∃ G : SimpleGraph (Fin n), IsPlanarSpreadFeasible G δ) →\n      ∃ m : ℕ, IsMinimumPlanarDegreeSpread n δ k m ∧\n        |(m : ℚ) - planarDegreeSpreadCoefficient δ k * (n : ℚ)| ≤ (C : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "443f4afbfd18d0282417f45bb1332454de0a0b21cc0acabdf1aec9247d47784b"
+  },
+  "target_id": "proposition"
+}
