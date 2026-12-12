@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034818-8B70-BoundedDegreeSpreadErrorInMaximalPlanarGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the pairs $(\\delta,k)\\in\\{3,4,5\\}\\times\\mathbb{Z}_{\\ge0}$ for which $\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ is bounded as $n$ ranges over the feasible orders $\\mathcal{N}_\\delta$. The authors suggest that every pair qualifies. The Lean target states this proposed full classification. For every admissible pair there is a constant $C_{\\delta,k}\\ge0$ such that\n\n$$\n\\left|\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n\\right|\\le C_{\\delta,k}\n\\qquad \\text{for all } n\\in\\mathcal{N}_\\delta .\n$$",
+          "title": "Caro, Škrekovski and Zarb’s Problem 51 on bounded degree-spread errors in maximal planar graphs",
+          "value": "A constant additive bound controls how far the smallest possible degree spread can deviate from the known linear term as the number of vertices grows."
+        },
+        "zh": {
+          "statement": "确定哪些参数对 $(\\delta,k)\\in\\{3,4,5\\}\\times\\mathbb{Z}_{\\ge0}$ 满足 $\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n$ 在可行阶集合 $\\mathcal{N}_\\delta$ 上有界。原作者推测所有参数对都满足。Lean 命题陈述这一完整分类，即对每个参数对，都存在常数 $C_{\\delta,k}\\ge0$，使得\n\n$$\n\\left|\\mathrm{MP}(n,\\delta,k)-c_{\\delta,k}n\\right|\\le C_{\\delta,k}\n\\qquad (n\\in\\mathcal{N}_\\delta).\n$$",
+          "title": "Caro、Škrekovski 和 Zarb 问题 51 第一问：极大平面图度数跨度的误差有界性",
+          "value": "常数加性界刻画了顶点数增长时，最小可能的度数跨度与已知线性主项之间的偏差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Riste Škrekovski",
+          "Christina Zarb"
+        ],
+        "locator": "Section Five, Problem 51, first question on boundedness of the error term.",
+        "path": "README.md",
+        "prior_credit": "Caro, Škrekovski and Zarb established the Table 4 leading coefficients and a square-root error for every fixed pair at all sufficiently large orders. Their Proposition 49 gives exact values for minimum degree three and window parameter at least eight in two specified finite order intervals.",
+        "revision": "b7f325f269c05398f4c3b2b645ba3080a0e0b764",
+        "sha256": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb"
+      },
+      "state": "preparing",
+      "target_digest": "443f4afbfd18d0282417f45bb1332454de0a0b21cc0acabdf1aec9247d47784b"
+    }
+  }
 }
