@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edges may meet at a shared endpoint because segments are open. The two orientations of the same undirected edge are excluded from the pairwise check.",
+      "clause": "maximal-planarity",
+      "conclusion": "For every planar supergraph the equality forces it to have exactly the original edges. If any missing edge could be added, it would give a proper planar supergraph.",
+      "definitions": "SimpleGraph on the finite labelled vertex type gives a finite simple graph. An injective placement excludes vertices in open edge interiors and makes those interiors pairwise disjoint.",
+      "dependencies": "Fáry’s theorem identifies the straight-line encoding with ordinary planarity for finite simple graphs. Edge deletion preserves planarity, giving the equivalence of single-edge maximality and supergraph maximality.",
+      "hypotheses": "A planar supergraph must contain the edges of the original graph and have the same vertex set. The predicate first requires a valid planar drawing of the original graph.",
+      "nonvacuity": "The tetrahedron supplies a planar maximal graph, and relabelling its vertices does not affect the existence of a drawing or the maximality property.",
+      "quantifiers": "For each finite graph the drawing quantifies over every vertex and every pair of distinct undirected edges. Maximality tests every planar supergraph on the same vertex set.",
+      "scope_and_credit": "The mathematical definition is the one given in Section One of Caro, Škrekovski and Zarb. The drawing predicate chooses a concrete representation of that graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty order cannot provide a vertex attaining the degree. Other small orders enter whenever a graph satisfies the stated conditions, with no extra order cutoff.",
+      "clause": "feasible-orders",
+      "conclusion": "The universal order clause applies precisely on the nonempty graph families used to define the source minimum. The exact degree witness rules out graphs with a strictly larger minimum degree.",
+      "definitions": "Vertex degree is the finite cardinality of the neighbors. The feasible graph predicate combines maximal planarity, a lower bound at every vertex and equality at some vertex.",
+      "dependencies": "Finite vertex sets of order n can be relabelled by Fin n. Adjacency and neighbor cardinalities are preserved under that relabelling.",
+      "hypotheses": "The outer hypothesis restricts the minimum degree to three, four or five. For each admissible pair the order hypothesis is existence of a graph of that exact minimum degree.",
+      "nonvacuity": "The vertex degrees of the tetrahedron, octahedron and icosahedron give examples for each of the three admissible minimum degrees.",
+      "quantifiers": "For each graph all vertices meet the specified lower degree bound and at least one vertex attains it. The target admits each order with a graph satisfying both requirements.",
+      "scope_and_credit": "The graph family follows Section One and its minimum degree convention. Feasible orders state the implicit domain of the minimum explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero window parameter counts one degree value. Windows above the largest degree have count zero and cannot exceed the maximum of a populated window.",
+      "clause": "degree-window-maximum",
+      "conclusion": "The spread is an attained maximum of window counts. A vertex set with allowed spread fits in the window starting at its smallest degree, and any populated window gives an allowed vertex set.",
+      "definitions": "The counted vertices have degree at least the window start and at most that start plus the parameter. Both ends of the degree window are included.",
+      "dependencies": "Section One, Equation One gives the maximum-window identity. Counting degree values in the closed interval is equivalent to summing their multiplicities.",
+      "hypotheses": "The window parameter and start are natural numbers. The feasible graph has a vertex witnessing its minimum degree and is therefore nonempty.",
+      "nonvacuity": "Choosing the degree of any vertex as the start gives a count of at least one. All counts belong to the finite range from zero to the order.",
+      "quantifiers": "There is a nonnegative window start attaining the spread. Every nonnegative start is tested by the maximum property for the same graph and window parameter.",
+      "scope_and_credit": "The source attributes the underlying degree-spread parameter to Erdős, Chen, Rousseau and Schelp and its further development to Caro, Lauri and Zarb.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an infeasible order the target implication imposes no minimizer. Multiple graphs may attain the same value without affecting the value of the minimum.",
+      "clause": "minimum-spread",
+      "conclusion": "The realized value is less than or equal to every eligible spread. Attainment and the comparison make it the exact minimum used in the signed error.",
+      "definitions": "The minimum is characterized by a witness graph at the given order and exact minimum degree together with comparison against every feasible graph’s window maximum.",
+      "dependencies": "The spread predicate fixes the window maximum before minimization. Relabelling does not change the degrees or the values in the set being minimized.",
+      "hypotheses": "The minimization is invoked only when at least one eligible graph exists. Its graph, order, minimum degree and window parameter are the same ones used by the source definition.",
+      "nonvacuity": "Each feasible graph has an attained spread and the graph family is finite and inhabited, so the attained values have a least element.",
+      "quantifiers": "For each feasible order and fixed pair at least one feasible graph attains the proposed spread. All feasible graphs and their attained spread values obey the lower comparison.",
+      "scope_and_credit": "Section One defines the minimum over maximal planar graphs of fixed order and exact minimum degree, as used in the first question of Problem 51.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Minimum degree three uses separate initial values through four, the middle branch through eight and the last branch from nine. The other degree columns use their respective initial exceptions.",
+      "clause": "table-four-coefficients",
+      "conclusion": "The selected rational is the leading coefficient in Section Five, Table Four. The coefficient multiplies the graph order in the linear term.",
+      "definitions": "The five initial rows agree in all three columns. The formulas for window parameters five through eight expand to the four printed rows, and the last row agrees symbolically.",
+      "dependencies": "Table Four and Theorem One state the same coefficients. For the large degree-three windows the paper derives the coefficient using Theorem Forty-Four and Proposition Forty-Seven.",
+      "hypotheses": "The claim is restricted to the three admissible minimum degrees. Every denominator in the selected rational branches is positive on its corresponding window range.",
+      "nonvacuity": "Each of the three degree columns supplies a rational coefficient for every nonnegative window parameter, including the repetition-number case of zero.",
+      "quantifiers": "The coefficient is chosen for each admissible minimum degree and each natural window parameter, independently of the graph order.",
+      "scope_and_credit": "Caro, Škrekovski and Zarb established the coefficients and the square-root error. The coefficient formula supplies the known linear term in their boundedness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual constant bound extends to all feasible orders by absorbing finitely many earlier values. The formal bound may vary with the pair and is fixed as the order varies.",
+      "clause": "fixed-pair-uniform-bound",
+      "conclusion": "Every admissible pair has a single nonnegative bound over all feasible orders. A natural ceiling converts any nonnegative real bound to a natural bound for the rational error.",
+      "definitions": "The signed error subtracts the Table Four coefficient times the order from the minimum spread, and the absolute value expresses a two-sided bound.",
+      "dependencies": "The error is a rational expression and its comparison agrees with the corresponding real comparison. The published coefficients and square-root error establish context for the question.",
+      "hypotheses": "The implication ranges over every natural graph order with a feasible graph. The outer restriction is exactly the domain of minimum degrees and nonnegative window parameters in the source.",
+      "nonvacuity": "Each admissible minimum degree has feasible graph orders. At any such order the conclusion has a genuine attained minimum and requires its absolute error to obey the bound.",
+      "quantifiers": "The minimum degree and window parameter are universal. The bound is chosen after the pair and before the universal order, and each feasible order has an attained minimum value.",
+      "scope_and_credit": "Problem 51 first asks which pairs qualify and then explicitly proposes the entire admissible domain. Eventual periodicity is the independently posed second question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30f7bb63e3c3cbe7864c09d7f8523e2fbac61796bfbc3a523b40b2f715c63f2f",
+  "repository": "lean4human/L4H-20261212-034818-8B70-BoundedDegreeSpreadErrorInMaximalPlanarGraphs",
+  "reviewer_operation": "site-review-avWxYKWduSTobviNnhtJu-C2M9T96wlamlVMXF7Gi70",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One defines the graph family and degree spread and Section Five asks which fixed parameter pairs have bounded error. Problem 51 explicitly suggests the whole admissible domain. The anchors cover maximal planarity, exact minimum degree and feasible orders, both attained extrema, every Table Four coefficient, and the quantifier order and absolute inequality for the proposed full classification. The separate eventual periodicity question shares the error expression and has its own mathematical conclusion.",
+  "source_digest": "2f8228addfe31c401366a6bfab2e99d48c0dbc737c482ee8e78fea005ed9dabb",
+  "target_id": "proposition"
+}
